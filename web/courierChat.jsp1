@@ -1,0 +1,70 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Courier Chat</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;padding:16px}
+    .chat{border:1px solid #ccc;padding:10px;height:240px;overflow:auto;background:#fafafa}
+    .msg{margin:6px 0}
+    .me{color:#198754}
+    .them{color:#0a58ca}
+  </style>
+</head>
+<body>
+<h2>Courier Chat</h2>
+<%
+  String orderId = request.getParameter("orderId");
+  if (orderId == null) orderId = "UNKNOWN";
+%>
+<p><b>Order ID:</b> <span id="oid"><%=orderId%></span></p>
+
+<div id="chat" class="chat"></div>
+<form onsubmit="return sendMsg();">
+  <input type="hidden" id="orderId" value="<%=orderId%>"/>
+  <input type="hidden" id="sender" value="courier"/>
+  <input id="text" style="width:70%" placeholder="Type a message..." required/>
+  <button>Send</button>
+</form>
+
+<script>
+  const ctx = "<%=request.getContextPath()%>";
+  const chat = document.getElementById('chat');
+  const orderId = document.getElementById('orderId').value;
+
+  function render(list){
+    chat.innerHTML='';
+    list.forEach(m=>{
+      const d=document.createElement('div');
+      d.className='msg '+(m.sender==='courier'?'me':'them');
+      d.textContent=(m.sender==='courier'?'You: ':'Customer: ')+m.text;
+      chat.appendChild(d);
+    });
+    chat.scrollTop=chat.scrollHeight;
+  }
+
+  async function load(){
+    const res = await fetch(ctx + '/FetchMessagesServlet?orderId=' + encodeURIComponent(orderId));
+    const data = await res.json();
+    render(data);
+  }
+
+  async function sendMsg(){
+    const t = document.getElementById('text');
+    const text = t.value.trim();
+    if(!text) return false;
+    await fetch(ctx + '/SendMessageServlet', {
+      method:'POST',
+      headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body:'orderId='+encodeURIComponent(orderId)+'&sender=courier&text='+encodeURIComponent(text)
+    });
+    t.value='';
+    load();
+    return false;
+  }
+
+  load(); setInterval(load, 2000);
+</script>
+</body>
+</html>

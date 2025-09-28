@@ -1,0 +1,81 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Household Item</title>
+
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;background:#f5f7fb;margin:0}
+    .wrap{max-width:900px;margin:40px auto;padding:24px}
+    .card{background:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.08);padding:28px}
+    h1{font-size:32px;margin:0 0 18px;color:#243046}
+    .row{display:grid;grid-template-columns:180px 1fr;gap:10px 16px;align-items:center;margin-bottom:8px}
+    label{color:#3e4a66}
+    input[type=text],input[type=number],select{
+      width:280px;max-width:100%;padding:8px 10px;border:1px solid #cfd6e4;border-radius:8px;background:#fafbff
+    }
+    .opts,.sizes{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+    .btn{display:inline-block;background:#2563eb;color:#fff;border:0;border-radius:10px;
+         padding:10px 18px;font-weight:600;cursor:pointer;transition:transform .05s}
+    .btn:hover{transform:translateY(-1px)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Order Household Item</h1>
+
+      <form action="PlaceOrderServlet" method="post">
+        <div class="row">
+          <label>Item Name:</label>
+          <input type="text" name="itemName" value="Dish Sponge">
+        </div>
+
+        <div class="row">
+          <label>Category:</label>
+          <select name="category">
+            <option>Cleaning</option>
+            <option>Kitchen</option>
+            <option>Bathroom</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label>Options / Features:</label>
+          <div class="opts">
+            <label><input type="checkbox" name="feature" value="Eco-friendly" checked> Eco-friendly</label>
+            <label><input type="checkbox" name="feature" value="Reusable"> Reusable</label>
+            <label><input type="checkbox" name="feature" value="Disposable"> Disposable</label>
+            <label><input type="checkbox" name="feature" value="Fragrance-free"> Fragrance-free</label>
+          </div>
+        </div>
+
+        <div class="row">
+          <label>Size:</label>
+          <div class="sizes">
+            <label><input type="radio" name="size" value="Small"> Small</label>
+            <label><input type="radio" name="size" value="Medium" checked> Medium</label>
+            <label><input type="radio" name="size" value="Large"> Large</label>
+          </div>
+        </div>
+
+        <div class="row">
+          <label>Quantity:</label>
+          <input type="number" name="quantity" value="1" min="1">
+        </div>
+
+        <div class="row">
+          <label>Unit Price:</label>
+          <input type="number" name="unitPrice" value="39" step="0.01">
+        </div>
+
+        <div style="margin-top:14px">
+          <button class="btn" type="submit">Place Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
